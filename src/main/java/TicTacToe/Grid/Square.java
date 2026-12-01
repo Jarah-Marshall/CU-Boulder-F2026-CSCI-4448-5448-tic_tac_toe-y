@@ -7,6 +7,11 @@ import java.util.Optional;
 public class Square {
 
     private SymbolType symbolType;
+    private final int position;
+
+    public Square(int position){
+        this.position = position;
+    }
 
     public boolean isEmpty(){
         return symbolType == null;
@@ -22,4 +27,6 @@ public class Square {
     public Optional<SymbolType> getSymbol(){
         return Optional.ofNullable(symbolType);
     }
+
+    public int getPosition(){ return position; }
 }

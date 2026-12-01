@@ -20,7 +20,7 @@ public class Grid {
 
     public Grid(){
         for(int i = 0; i < NUMBER_OF_SQUARES; i++){
-            squares.add(new Square());
+            squares.add(new Square(i + 1));
         }
 
         for(int j = 0; j < NUMBER_OF_ROWS_AND_COLUMNS; j++){
