@@ -5,6 +5,7 @@ import TicTacToe.Grid.Square;
 import TicTacToe.Player.Player;
 import TicTacToe.observers.TicTacToeListener;
 
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -12,11 +13,9 @@ public class TicTacToe {
 
     private final Grid grid;
     private final List<TicTacToeListener> observers = new ArrayList<>();
-    private final List<Player> players;
+    private List<Player> players = new ArrayList<>();
 
-    public TicTacToe(Grid grid, List<Player> players){
-        this.grid = grid;
-        this.players = players;
+    private TicTacToe(){
     }
 
     public void addObserver(TicTacToeListener ticTacToeListener){
@@ -52,5 +51,27 @@ public class TicTacToe {
             gameOver = playTurn(currentPlayer);
             turnCounter++;
         }
+    }
+
+
+
+
+    public static class Builder {
+        private final TicTacToe game = new TicTacToe();
+        private final Grid grid = new Grid();
+        private final List<TicTacToeListener> observers = new ArrayList<>();
+        private final List<Player> players = new ArrayList<>();
+        private final int NUM_PLAYERS = 2;
+
+        public void addPlayer(Player player){
+            players.add(player);
+        }
+
+        public void addPlayersFromList(List<Player> playerList){
+            for(player : playerList){
+
+            }
+        }
+
     }
 }
