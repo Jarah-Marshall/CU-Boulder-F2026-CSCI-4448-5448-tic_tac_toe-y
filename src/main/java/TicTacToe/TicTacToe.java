@@ -11,15 +11,11 @@ import java.util.List;
 
 public class TicTacToe {
 
-    private final Grid grid;
-    private final List<TicTacToeListener> observers = new ArrayList<>();
+    private Grid grid;
+    private List<TicTacToeListener> observers = new ArrayList<>();
     private List<Player> players = new ArrayList<>();
 
     private TicTacToe(){
-    }
-
-    public void addObserver(TicTacToeListener ticTacToeListener){
-        observers.add(ticTacToeListener);
     }
 
     private boolean playTurn(Player player){
@@ -53,7 +49,9 @@ public class TicTacToe {
         }
     }
 
-
+    public static Builder getNewBuilder(){
+        return new Builder();
+    }
 
 
     public static class Builder {
@@ -63,14 +61,30 @@ public class TicTacToe {
         private final List<Player> players = new ArrayList<>();
         private final int NUM_PLAYERS = 2;
 
-        public void addPlayer(Player player){
+        public Builder addPlayer(Player player){
             players.add(player);
+            return this;
         }
 
-        public void addPlayersFromList(List<Player> playerList){
-            for(player : playerList){
-
+        public Builder addPlayersFromList(List<Player> playerList){
+            for (Player player : playerList) {
+                addPlayer(player);
             }
+            return this;
+        }
+
+        public Builder addObserver(TicTacToeListener ticTacToeListener){
+                observers.add(ticTacToeListener);
+                return this;
+        }
+
+
+        public TicTacToe build(){
+            game.observers = observers;
+            game.players = players;
+            game.grid = grid;
+
+            return game;
         }
 
     }
