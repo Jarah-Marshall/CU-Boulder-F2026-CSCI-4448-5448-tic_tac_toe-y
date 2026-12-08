@@ -25,8 +25,7 @@ the Player.
 
 ## Builder Pattern
 The TicTacToe class includes a builder to streamline building a TicTacToe object. The included methods are 
-addPlayer, addPlayersFromList, addObserver, and build. In our use case, only a single observer is added to 
-the game, hence the lack of a addObserversFromList method. The builder greatly reduced the complexity of 
+addPlayer, addPlayersFromList, addObserver, and build. The builder greatly reduced the complexity of 
 instantiating a TicTacToe object and provides an easy way to create more complex TicTacToe objects.
 
 ## Java2D User Interface
