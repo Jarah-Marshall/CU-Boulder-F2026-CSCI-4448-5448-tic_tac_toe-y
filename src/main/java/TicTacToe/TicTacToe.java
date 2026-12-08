@@ -111,6 +111,13 @@ public class TicTacToe {
                 return this;
         }
 
+        public Builder addObserversFromList(List<TicTacToeListener> listeners){
+            for (TicTacToeListener listener : listeners) {
+                addObserver(listener);
+            }
+            return this;
+        }
+
 
         public TicTacToe build(){
             game.observers = observers;

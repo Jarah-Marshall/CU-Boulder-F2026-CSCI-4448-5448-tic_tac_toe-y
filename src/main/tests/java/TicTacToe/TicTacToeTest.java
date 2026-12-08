@@ -1,6 +1,7 @@
 package TicTacToe;
 
 import TicTacToe.Player.Player;
+import TicTacToe.observers.ConsoleObserver;
 import TicTacToe.observers.TestObserver;
 import TicTacToe.strategy.FixedMoveStrategy;
 import TicTacToe.strategy.RiggedStrategy;
@@ -17,10 +18,11 @@ public class TicTacToeTest {
         Player player1 = new Player(SymbolType.X, new RiggedStrategy());
         Player player2 = new Player(SymbolType.O, new RiggedStrategy());
         TestObserver testObserver = new TestObserver();
+        ConsoleObserver consoleObserver = new ConsoleObserver();
 
         TicTacToe ticTacToe = TicTacToe.getNewBuilder()
                 .addPlayersFromList(List.of(player1, player2))
-                .addObserver(testObserver)
+                .addObserversFromList(List.of(testObserver, consoleObserver))
                 .build();
         ticTacToe.play();
 
@@ -37,10 +39,11 @@ public class TicTacToeTest {
         Player player2 = new Player(SymbolType.O, new FixedMoveStrategy(playerOSquarePositions));
 
         TestObserver testObserver = new TestObserver();
+        ConsoleObserver consoleObserver = new ConsoleObserver();
 
         TicTacToe ticTacToe = TicTacToe.getNewBuilder()
                 .addPlayersFromList(List.of(player1, player2))
-                .addObserver(testObserver)
+                .addObserversFromList(List.of(testObserver, consoleObserver))
                 .build();
 
         ticTacToe.play();
@@ -56,10 +59,11 @@ public class TicTacToeTest {
         Player player1 = new Player(SymbolType.X, new FixedMoveStrategy(playerXSquarePositions));
         Player player2 = new Player(SymbolType.O, new FixedMoveStrategy(playerOSquarePositions));
         TestObserver testObserver = new TestObserver();
+        ConsoleObserver consoleObserver = new ConsoleObserver();
 
         TicTacToe ticTacToe = TicTacToe.getNewBuilder()
                 .addPlayersFromList(List.of(player1, player2))
-                .addObserver(testObserver)
+                .addObserversFromList(List.of(testObserver, consoleObserver))
                 .build();
 
         ticTacToe.play();
