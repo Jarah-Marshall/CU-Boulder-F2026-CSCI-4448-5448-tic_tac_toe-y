@@ -22,3 +22,9 @@ answers this without exposing the lines. getAvailableSquares(), getWinner() and 
 that TicTacToe will talk to. This works nicely because TicTacToe will only be interacting with one class, Grid, 
 instead of Line and Square directly. Square is only partially exposed so the strategies can choose a square for
 the Player.
+
+## Java2D User Interface
+Run `TicTacToe.ui.TicTacToeApplication` to open the graphical game. Two local players take turns clicking an
+empty square; X goes first. The board can be resized, and the status below it shows whose turn it is or whether
+the game ended in a win or tie. The game ignores clicks outside the board, on occupied squares, and after the
+game is over.
