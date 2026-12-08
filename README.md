@@ -34,3 +34,9 @@ Run `TicTacToe.ui.TicTacToeApplication` to open the graphical game. Two local pl
 empty square; X goes first. The board can be resized, and the status below it shows whose turn it is or whether
 the game ended in a win or tie. The game ignores clicks outside the board, on occupied squares, and after the
 game is over.
+
+## AI Disclosure
+
+TicTacToe Application and Panel were generated using IntelliJ's Junie with the default model.
+The supplied prompt was: This is a tic tac toe game. Implement a java2d user interface where the user
+can click on a square on their turn and place their symbol
